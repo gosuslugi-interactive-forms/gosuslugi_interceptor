@@ -1,6 +1,7 @@
 {
 	"devDependencies": {
 		"@types/chrome": "^0.0.270",
+		"copy-webpack-plugin": "^12.0.2",
 		"generate-json-from-js-webpack-plugin": "^0.1.1",
 		"ts-loader": "^9.5.1",
 		"typescript": "^5.5.4",
