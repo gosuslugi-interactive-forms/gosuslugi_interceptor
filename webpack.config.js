@@ -1,29 +1,32 @@
 
 const GenerateJsonFromJsPlugin = require('generate-json-from-js-webpack-plugin');
 const CopyPlugin               = require('copy-webpack-plugin');
+const webpack                  = require('webpack');
 const path                     = require('path');
 
 
-const paths = new function ()
-{
-	this.build  = path.resolve(__dirname, 'build');
-	this.source = path.resolve(__dirname, 'src');
-
-	this.response = path.resolve(this.source, 'response.json');
-	this.manifest = path.resolve(this.source, 'manifest.cjs');
-	this.main     = path.resolve(this.source, 'main.ts');
+const folders = {
+	build  : path.resolve(__dirname, 'build'),
+	source : path.resolve(__dirname, 'src'),
 };
 
+const files = {
+	response : path.resolve(folders.source, 'response.json'),
+	manifest : path.resolve(folders.source, 'manifest.cjs'),
+	main     : path.resolve(folders.source, 'main.ts'),
+};
+
+/** @type { webpack.Configuration } */
 module.exports = {
 	plugins: [
 		new GenerateJsonFromJsPlugin({
 			filename: 'manifest.json',
-			path: paths.manifest
+			path: files.manifest
 		}),
 
 		new CopyPlugin({
 			patterns: [
-				{ from: paths.response }
+				{ from: files.response }
 			],
 		}),
 	],
@@ -46,12 +49,12 @@ module.exports = {
 	},
 
 	output: {
-		path: paths.build,
+		path: folders.build,
 		filename: '[name].js'
 	},
 
 	entry: {
-		bundle: paths.main
+		bundle: files.main
 	},
 
 	devtool: 'inline-source-map',
