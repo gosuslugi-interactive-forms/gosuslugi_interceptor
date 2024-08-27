@@ -1,4 +1,5 @@
 
+/** @type { chrome.runtime.Manifest } */
 module.exports = {
 	name        : 'gosuslugi_interceptor',
 	description : 'Блокирует общие запросы с целью повышения скорости',
